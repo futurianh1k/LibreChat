@@ -573,6 +573,20 @@ endpoints:
   #     #     deploymentName: claude-3-5-haiku@20241022  # Override for this model
 
   custom:
+    # Furiosa AI Example (OpenAI-compatible `/v1/chat/completions` API)
+    # Use this when routing LibreChat through Furiosa's hosted OpenAI-compatible endpoint.
+    # The `baseURL` is the API root that receives `/chat/completions` requests.
+    - name: 'Furiosa'
+      apiKey: '${FURIOSA_LLM_API_KEY}'
+      baseURL: 'https://endpoint.access.furiosa.dev/v1'
+      models:
+        default:
+          - 'furiosa-ai/Qwen3-32B-FP8'
+        fetch: false
+      titleConvo: true
+      titleModel: 'furiosa-ai/Qwen3-32B-FP8'
+      modelDisplayLabel: 'Furiosa AI'
+
     # Anthropic-compatible Example (native `/v1/messages` API)
     # Set `provider: anthropic` to use the native Anthropic client instead of the
     # default OpenAI-compatible one — for Anthropic itself or Anthropic-compatible
